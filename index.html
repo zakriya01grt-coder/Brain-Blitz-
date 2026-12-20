@@ -1,0 +1,817 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maths Arena Pro</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 18px 12px;
+  font-family: Arial, sans-serif;
+  color: #252344;
+  background:
+    radial-gradient(circle at 10% 10%, #ffd5ed, transparent 35%),
+    radial-gradient(circle at 90% 15%, #bceeff, transparent 35%),
+    linear-gradient(135deg, #e9e5ff, #f9e6f5, #dff5ff);
+}
+
+.container {
+  max-width: 470px;
+  margin: auto;
+}
+
+.header {
+  text-align: center;
+  padding: 12px 5px 20px;
+}
+
+.logo {
+  display: inline-block;
+  padding: 8px 17px;
+  border-radius: 30px;
+  background: #ffffffb8;
+  color: #7255d9;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: 34px;
+  margin: 12px 0 5px;
+  color: #5140a8;
+  text-shadow: 2px 3px 0 #ffffff;
+}
+
+.subtitle {
+  color: #777092;
+  font-size: 13px;
+}
+
+.panel {
+  background: #ffffffeb;
+  border: 1px solid #ffffff;
+  border-radius: 25px;
+  padding: 20px;
+  box-shadow: 0 12px 35px #7160ad25;
+  margin-bottom: 15px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat {
+  padding: 13px;
+  border-radius: 17px;
+  background: #eeeaff;
+  text-align: center;
+}
+
+.stat:nth-child(2) { background: #e1f6ff; }
+
+.stat small {
+  display: block;
+  color: #777092;
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 27px;
+  margin-top: 5px;
+  color: #634bc2;
+}
+
+.timer-track {
+  height: 9px;
+  background: #e7e1f6;
+  border-radius: 20px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+#timerBar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #29c9bc, #7d64ed, #f16aa9);
+  border-radius: 20px;
+  transition: width 1s linear;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.setting label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  color: #777092;
+  margin-bottom: 7px;
+}
+
+select {
+  width: 100%;
+  padding: 12px 8px;
+  border: 2px solid #e7e0ff;
+  border-radius: 12px;
+  background: white;
+  color: #5140a8;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.question-box {
+  text-align: center;
+  background: linear-gradient(135deg, #f0edff, #e5f7ff);
+  border-radius: 20px;
+  padding: 23px 12px;
+  margin: 18px 0;
+}
+
+.question-label {
+  color: #8877c8;
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+#question {
+  font-size: 30px;
+  font-weight: bold;
+  color: #44368e;
+  margin: 17px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+#questionHint {
+  font-size: 12px;
+  color: #8981a8;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.answer {
+  border: none;
+  border-radius: 14px;
+  padding: 16px 8px;
+  font-size: 19px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #7961e5, #9a68db);
+  box-shadow: 0 5px 0 #5945ad;
+  cursor: pointer;
+}
+
+.answer:nth-child(2) {
+  background: linear-gradient(135deg, #20aeb5, #48c9c5);
+  box-shadow: 0 5px 0 #16878d;
+}
+
+.answer:nth-child(3) {
+  background: linear-gradient(135deg, #e45e9f, #f18cb7);
+  box-shadow: 0 5px 0 #b9437c;
+}
+
+.answer:nth-child(4) {
+  background: linear-gradient(135deg, #e89a42, #f5bd62);
+  box-shadow: 0 5px 0 #b8782e;
+}
+
+.answer:disabled {
+  opacity: 0.6;
+}
+
+.type-area {
+  display: flex;
+  gap: 8px;
+}
+
+#typedAnswer {
+  min-width: 0;
+  flex: 1;
+  border: 2px solid #ded5ff;
+  border-radius: 13px;
+  padding: 14px;
+  font-size: 19px;
+  outline: none;
+  background: white;
+}
+
+#typedAnswer:focus { border-color: #7961e5; }
+
+.primary {
+  border: none;
+  border-radius: 14px;
+  padding: 15px 20px;
+  color: white;
+  background: linear-gradient(135deg, #6752d4, #a35edb);
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #5140a8;
+}
+
+.primary:active, .answer:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+#message {
+  text-align: center;
+  font-weight: bold;
+  min-height: 24px;
+  margin: 16px 0 5px;
+  color: #6852c3;
+}
+
+.bottom-info {
+  display: flex;
+  justify-content: space-between;
+  color: #817a9c;
+  font-size: 12px;
+  margin-top: 14px;
+}
+
+.center { text-align: center; }
+
+#gameArea { display: none; }
+#resultScreen { display: none; }
+
+.result-score {
+  font-size: 55px;
+  color: #684fd0;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.result-card {
+  background: linear-gradient(135deg, #f0edff, #e4f7ff);
+  padding: 25px 15px;
+  border-radius: 20px;
+  margin: 20px 0;
+}
+
+#startScreen { display: block; }
+
+.feature {
+  background: #f3f0ff;
+  border-radius: 13px;
+  padding: 11px;
+  margin: 8px 0;
+  color: #6553ac;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hidden { display: none !important; }
+
+@keyframes pop {
+  0% { transform: scale(.92); opacity: .5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.pop { animation: pop .25s ease; }
+
+@media(max-width:350px) {
+  h1 { font-size: 28px; }
+  #question { font-size: 24px; }
+  .panel { padding: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+  <div class="logo">⚡ THE MATHS ARENA</div>
+  <h1>Maths Arena Pro</h1>
+  <div class="subtitle">Think Fast. Solve Smart. Win Big.</div>
+</header>
+
+<section id="startScreen" class="panel">
+  <div class="center">
+    <div style="font-size:55px">🧠⚡</div>
+    <h2 style="color:#5746ad">Ready for the challenge?</h2>
+    <p style="color:#817a9c;font-size:13px">
+      Test your maths skills against the clock!
+    </p>
+  </div>
+
+  <div class="settings">
+    <div class="setting">
+      <label>SELECT DIFFICULTY</label>
+      <select id="difficulty">
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+        <option value="expert">Expert</option>
+        <option value="extreme">Extreme</option>
+      </select>
+    </div>
+    <div class="setting">
+      <label>GAME TIME</label>
+      <select id="duration">
+        <option value="60">60 Seconds</option>
+        <option value="90">90 Seconds</option>
+        <option value="120">120 Seconds</option>
+      </select>
+    </div>
+  </div>
+
+  <div style="margin-top:18px">
+    <div class="feature">➗ BODMAS, powers and square roots</div>
+    <div class="feature">📐 Algebra, fractions and mixed operations</div>
+    <div class="feature">🎯 MCQs and type-your-answer questions</div>
+    <div class="feature">🔥 Combo bonus and personal best</div>
+  </div>
+
+  <p class="center" style="color:#817a9c;font-size:12px">
+    Personal Best: <b id="bestStart">0</b>
+  </p>
+
+  <button class="primary" style="width:100%" onclick="startGame()">
+    🚀 START CHALLENGE
+  </button>
+</section>
+
+<section id="gameArea" class="panel">
+
+  <div class="stats">
+    <div class="stat">
+      <small>TIME LEFT</small>
+      <strong id="time">60</strong>
+    </div>
+    <div class="stat">
+      <small>YOUR SCORE</small>
+      <strong id="score">0</strong>
+    </div>
+  </div>
+
+  <div class="timer-track">
+    <div id="timerBar"></div>
+  </div>
+
+  <div class="bottom-info">
+    <span id="levelLabel">LEVEL: MEDIUM</span>
+    <span id="combo">🔥 COMBO: 0</span>
+  </div>
+
+  <div class="question-box" id="questionBox">
+    <div class="question-label" id="questionNumber">QUESTION 01</div>
+    <div id="question">Ready?</div>
+    <div id="questionHint">Solve the question!</div>
+  </div>
+
+  <div id="mcqArea" class="answers"></div>
+
+  <div id="typeArea" class="type-area hidden">
+    <input id="typedAnswer" type="number" step="any"
+      placeholder="Type your answer">
+    <button class="primary" onclick="submitTyped()">SUBMIT</button>
+  </div>
+
+  <div id="message">Good luck!</div>
+
+  <div class="bottom-info">
+    <span>Correct: <b id="correctCount">0</b></span>
+    <span>Best: <b id="bestGame">0</b></span>
+  </div>
+</section>
+
+<section id="resultScreen" class="panel center">
+  <div style="font-size:60px" id="resultIcon">🏆</div>
+  <h2 style="color:#5946ad">CHALLENGE COMPLETE!</h2>
+  <p style="color:#817a9c">Your final score</p>
+
+  <div class="result-card">
+    <div class="result-score" id="finalScore">0</div>
+    <div style="color:#705bb8;font-weight:bold" id="resultMessage">
+      Great effort!
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>CORRECT ANSWERS</small>
+      <strong id="finalCorrect">0</strong>
+    </div>
+    <div class="stat">
+      <small>BEST COMBO</small>
+      <strong id="finalCombo">0</strong>
+    </div>
+  </div>
+
+  <p style="color:#777092">
+    Personal Best: <b id="finalBest">0</b>
+  </p>
+
+  <button class="primary" style="width:100%;margin-top:15px"
+    onclick="backToStart()">
+    🔄 PLAY AGAIN
+  </button>
+</section>
+
+</div>
+
+<script>
+let score = 0;
+let time = 60;
+let duration = 60;
+let timer = null;
+let playing = false;
+let currentAnswer = 0;
+let currentQuestion = 0;
+let correct = 0;
+let combo = 0;
+let bestCombo = 0;
+let bestScore = 0;
+let questionData = null;
+let audioContext = null;
+
+try {
+  bestScore = Number(localStorage.getItem("mathArenaBest")) || 0;
+} catch(e) {}
+
+document.getElementById("bestStart").textContent = bestScore;
+
+function random(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function shuffle(arr) {
+  return arr.sort(() => Math.random() - 0.5);
+}
+
+function sound(frequency, length, type="sine") {
+  try {
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === "suspended") audioContext.resume();
+
+    let oscillator = audioContext.createOscillator();
+    let gain = audioContext.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.12, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, audioContext.currentTime + length
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + length);
+  } catch(e) {}
+}
+
+function buzzer() {
+  sound(180, 0.5, "sawtooth");
+  setTimeout(() => sound(130, 0.5, "sawtooth"), 250);
+}
+
+function makeQuestion() {
+  const level = document.getElementById("difficulty").value;
+  let a, b, c, answer, prompt;
+  let kind = random(1, 100);
+  let typeQuestion = random(1, 100) <= 40;
+
+  if (level === "medium") {
+    if (kind <= 25) {
+      a = random(15, 60);
+      b = random(10, 40);
+      answer = a + b;
+      prompt = `${a} + ${b} = ?`;
+    } else if (kind <= 45) {
+      a = random(30, 100);
+      b = random(5, a);
+      answer = a - b;
+      prompt = `${a} − ${b} = ?`;
+    } else if (kind <= 65) {
+      a = random(4, 15);
+      b = random(3, 12);
+      answer = a * b;
+      prompt = `${a} × ${b} = ?`;
+    } else if (kind <= 80) {
+      b = random(2, 12);
+      answer = random(2, 12);
+      a = b * answer;
+      prompt = `${a} ÷ ${b} = ?`;
+    } else if (kind <= 90) {
+      a = random(2, 12);
+      answer = a * a;
+      prompt = `${a}² = ?`;
+    } else {
+      answer = random(2, 12);
+      prompt = `√${answer * answer} = ?`;
+    }
+  }
+
+  if (level === "hard") {
+    if (kind <= 30) {
+      a = random(3, 15);
+      b = random(2, 12);
+      c = random(5, 30);
+      answer = a + b * c;
+      prompt = `${a} + ${b} × ${c} = ?`;
+    } else if (kind <= 50) {
+      a = random(3, 12);
+      b = random(2, 8);
+      answer = a * a + b;
+      prompt = `${a}² + ${b} = ?`;
+    } else if (kind <= 70) {
+      a = random(2, 12);
+      b = random(2, 12);
+      answer = a + b;
+      prompt = `x + ${a} = ${a + b}. Find x`;
+    } else if (kind <= 85) {
+      a = random(3, 12);
+      b = random(2, 10);
+      answer = a * b;
+      prompt = `${a}(${b}) + 5 = ${answer + 5}. Find the product`;
+    } else {
+      a = random(2, 12);
+      answer = a * a;
+      prompt = `√${answer} = ?`;
+    }
+  }
+
+  if (level === "expert") {
+    if (kind <= 25) {
+      a = random(3, 12);
+      b = random(2, 10);
+      c = random(2, 8);
+      answer = (a + b) * c;
+      prompt = `(${a} + ${b}) × ${c} = ?`;
+    } else if (kind <= 50) {
+      a = random(2, 9);
+      b = random(2, 8);
+      c = random(2, 10);
+      answer = a * a + b * c;
+      prompt = `${a}² + ${b} × ${c} = ?`;
+    } else if (kind <= 75) {
+      a = random(2, 10);
+      b = random(2, 10);
+      answer = a;
+      prompt = `${b}x + ${b * a} = ${b * a + b * 0}. Find x`;
+      prompt = `${b}x = ${b * a}. Find x`;
+    } else {
+      a = random(2, 10);
+      b = random(2, 10);
+      answer = a * a - b;
+      prompt = `${a}² − ${b} = ?`;
+    }
+  }
+
+  if (level === "extreme") {
+    if (kind <= 30) {
+      a = random(2, 8);
+      b = random(2, 9);
+      c = random(2, 8);
+      answer = a * (b + c) - b;
+      prompt = `${a}(${b} + ${c}) − ${b} = ?`;
+    } else if (kind <= 55) {
+      a = random(2, 9);
+      b = random(2, 8);
+      c = random(2, 10);
+      answer = a;
+      prompt = `${b}x + ${c} = ${b * a + c}. Find x`;
+    } else if (kind <= 80) {
+      a = random(2, 7);
+      b = random(2, 8);
+      answer = a * a * a + b;
+      prompt = `${a}³ + ${b} = ?`;
+    } else {
+      a = random(2, 9);
+      b = random(2, 8);
+      c = random(2, 8);
+      answer = a * a + b * c - c;
+      prompt = `${a}² + ${b} × ${c} − ${c} = ?`;
+    }
+  }
+
+  if (level === "medium" && kind > 90) typeQuestion = true;
+
+  let points = level === "medium" ? 10 :
+               level === "hard" ? 20 :
+               level === "expert" ? 30 : 50;
+
+  return {
+    prompt: prompt,
+    answer: answer,
+    type: typeQuestion ? "typed" : "mcq",
+    points: points
+  };
+}
+
+function makeOptions(answer) {
+  let options = [answer];
+  while (options.length < 4) {
+    let offset = random(-10, 10);
+    let wrong = answer + offset;
+    if (wrong !== answer && !options.includes(wrong)) {
+      options.push(wrong);
+    }
+  }
+  return shuffle(options);
+}
+
+function newQuestion() {
+  if (!playing) return;
+
+  currentQuestion++;
+  questionData = makeQuestion();
+  currentAnswer = questionData.answer;
+
+  document.getElementById("questionNumber").textContent =
+    "QUESTION " + String(currentQuestion).padStart(2, "0");
+
+  document.getElementById("question").textContent =
+    questionData.prompt;
+
+  document.getElementById("questionBox").classList.remove("pop");
+  void document.getElementById("questionBox").offsetWidth;
+  document.getElementById("questionBox").classList.add("pop");
+
+  document.getElementById("questionHint").textContent =
+    questionData.type === "typed"
+      ? "⌨️ TYPE YOUR ANSWER"
+      : "🎯 CHOOSE THE CORRECT ANSWER";
+
+  let mcq = document.getElementById("mcqArea");
+  let type = document.getElementById("typeArea");
+
+  if (questionData.type === "mcq") {
+    mcq.classList.remove("hidden");
+    type.classList.add("hidden");
+    mcq.innerHTML = "";
+
+    makeOptions(currentAnswer).forEach(value => {
+      let button = document.createElement("button");
+      button.className = "answer";
+      button.textContent = value;
+      button.onclick = () => checkAnswer(value);
+      mcq.appendChild(button);
+    });
+  } else {
+    mcq.classList.add("hidden");
+    type.classList.remove("hidden");
+    document.getElementById("typedAnswer").value = "";
+    document.getElementById("typedAnswer").focus();
+  }
+
+  document.getElementById("message").textContent =
+    "⚡ Solve it!";
+}
+
+function checkAnswer(value) {
+  if (!playing) return;
+
+  let isCorrect = Math.abs(Number(value) - currentAnswer) < 0.000001;
+
+  if (isCorrect) {
+    correct++;
+    combo++;
+    bestCombo = Math.max(combo, bestCombo);
+
+    let bonus = combo >= 3 ? 5 : 0;
+    score += questionData.points + bonus;
+
+    document.getElementById("message").textContent =
+      combo >= 3 ? "🔥 COMBO BONUS! Correct!" : "✨ CORRECT! Well done!";
+
+    sound(700, 0.12);
+    setTimeout(() => sound(950, 0.12), 100);
+  } else {
+    combo = 0;
+    document.getElementById("message").textContent =
+      "❌ Not quite! Next question!";
+    sound(230, 0.2);
+  }
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("correctCount").textContent = correct;
+  document.getElementById("combo").textContent = "🔥 COMBO: " + combo;
+
+  newQuestion();
+}
+
+function submitTyped() {
+  let input = document.getElementById("typedAnswer");
+  if (input.value.trim() === "") {
+    document.getElementById("message").textContent =
+      "Please type an answer first!";
+    return;
+  }
+  checkAnswer(Number(input.value));
+}
+
+document.getElementById("typedAnswer").addEventListener("keydown", e => {
+  if (e.key === "Enter") submitTyped();
+});
+
+function startGame() {
+  clearInterval(timer);
+
+  score = 0;
+  correct = 0;
+  combo = 0;
+  bestCombo = 0;
+  currentQuestion = 0;
+  duration = Number(document.getElementById("duration").value);
+  time = duration;
+  playing = true;
+
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("resultScreen").style.display = "none";
+  document.getElementById("gameArea").style.display = "block";
+
+  document.getElementById("time").textContent = time;
+  document.getElementById("score").textContent = score;
+  document.getElementById("correctCount").textContent = correct;
+  document.getElementById("combo").textContent = "🔥 COMBO: 0";
+  document.getElementById("bestGame").textContent = bestScore;
+  document.getElementById("timerBar").style.width = "100%";
+
+  document.getElementById("levelLabel").textContent =
+    "LEVEL: " + document.getElementById("difficulty").value.toUpperCase();
+
+  sound(550, 0.12);
+  newQuestion();
+
+  timer = setInterval(() => {
+    time--;
+    document.getElementById("time").textContent = time;
+    document.getElementById("timerBar").style.width =
+      (time / duration * 100) + "%";
+
+    if (time <= 10) {
+      document.getElementById("time").style.color = "#e34d83";
+    } else {
+      document.getElementById("time").style.color = "#634bc2";
+    }
+
+    if (time <= 0) endGame();
+  }, 1000);
+}
+
+function endGame() {
+  clearInterval(timer);
+  playing = false;
+  buzzer();
+
+  if (score > bestScore) {
+    bestScore = score;
+    try {
+      localStorage.setItem("mathArenaBest", bestScore);
+    } catch(e) {}
+  }
+
+  document.getElementById("gameArea").style.display = "none";
+  document.getElementById("resultScreen").style.display = "block";
+
+  document.getElementById("finalScore").textContent = score;
+  document.getElementById("finalCorrect").textContent = correct;
+  document.getElementById("finalCombo").textContent = bestCombo;
+  document.getElementById("finalBest").textContent = bestScore;
+  document.getElementById("bestStart").textContent = bestScore;
+
+  document.getElementById("resultIcon").textContent =
+    score >= 200 ? "🏆" : score >= 100 ? "🥇" : "🌟";
+
+  document.getElementById("resultMessage").textContent =
+    score >= 200 ? "Amazing! You're a Maths Champion!" :
+    score >= 100 ? "Great work! Keep improving!" :
+    "Good effort! Try again and beat your score!";
+}
+
+function backToStart() {
+  document.getElementById("resultScreen").style.display = "none";
+  document.getElementById("startScreen").style.display = "block";
+  document.getElementById("time").style.color = "#634bc2";
+  document.getElementById("bestStart").textContent = bestScore;
+}
+</script>
+
+</body>
+</html>
+
